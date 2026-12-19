@@ -1,0 +1,48 @@
+# vigiTrace configuration
+quarter: "26Q3"
+data_dir: "data/raw"          # folder holding the FAERS ASCII files (DEMO26Q3.txt, ...)
+db_path: "data/faers.duckdb"
+results_dir: "results"
+seed: 2026
+
+# Target drug-reaction pairs. The first nine are well-known labelled reactions
+# (positive controls); the last is a negative control with no expected signal.
+targets:
+  - [DUPILUMAB, Conjunctivitis]
+  - [TIRZEPATIDE, Nausea]
+  - [SEMAGLUTIDE, Vomiting]
+  - [UPADACITINIB, Herpes zoster]
+  - [PEMBROLIZUMAB, Hypothyroidism]
+  - [PEMBROLIZUMAB, Pneumonitis]
+  - [LENALIDOMIDE, Neutropenia]
+  - [EVOLOCUMAB, Myalgia]
+  - [RITUXIMAB, Infusion related reaction]
+  - [ADALIMUMAB, Injection site pain]
+negative_controls:
+  - [ADALIMUMAB, Injection site pain]
+
+# Planted-error benchmark. Rates are fractions of the target pair's reports.
+inject:
+  DUP: 0.30        # reporting layer: duplicate submissions of the same case
+  MISS_AGE: 0.60   # reporting layer: age left blank (applied to target reports and their copies)
+  NAME_VAR: 0.10   # reporting layer: verbatim drug-name variants with no coded ingredient
+  BATCH: 0.30      # outside pressure: one sender submits a burst of reports on one day
+  AI_HALLUC: 0.01  # AI layer: AI extraction adds the target reaction to reports that never had it
+
+# Signal rule (common screening threshold): a >= 3 and lower 95% CI of ROR > 1
+signal_min_a: 3
+
+# the strict-order prototype (python run_all.py flow)
+flow:
+  ai_backend: ollama          # ollama (local, free) | anthropic (needs ANTHROPIC_API_KEY) | none
+  ai_model: llama3.2
+  ai_sample_per_signal: 60    # per signal: up to 60 reports with the reaction + 60 without, read by the AI
+  plant_rates:                # share of each signal's reports that get each planted error
+    DUP: 0.30
+    OLD_VERSION: 0.20
+    MISS_AGE: 0.60
+    BAD_AGE: 0.10
+    DATE_ERR: 0.10
+    NAME_VAR: 0.10            # share of ALL the drug's reports
+    REAC_VARIANT: 0.20
+    BURST: 0.30
