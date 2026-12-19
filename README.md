@@ -23,6 +23,10 @@ Step 5  Evaluation, only we run it: each stream's final answer against the true 
 
 Neither stream ever reads the answer key (`results/answer_key/`) or the true signal: they only receive the planted copy, as a regulator only receives the data it is sent. `investigate` uses vigiTrace's own results only. The comparison with the answer key is the separate `evaluate` command.
 
+## System Architecture
+
+![vigiTrace Architecture](vigiTrace_architecture.png)
+
 **The 8 planted error types** (`vigitrace/plant.py`), each breaking one data-quality dimension:
 
 | Error | Dimension | What is planted |
