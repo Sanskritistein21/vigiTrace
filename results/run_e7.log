@@ -1,0 +1,6 @@
+== e7
+  ETONOGESTREL Device dislocation: ROR 15.62 (a=215, 199 in bursts) -> 35.87 after ['sender_burst']
+  ABALOPARATIDE Dizziness: ROR 8.55 (a=356, 268 in bursts) -> 6.85 after ['sender_burst']
+  LENALIDOMIDE Neutropenia: ROR 4.44 (a=169, 4 in bursts) -> 4.76 after ['sender_burst']
+  wrote results/e7_real_case_studies.csv (3 rows)
+== e7 done in 97s

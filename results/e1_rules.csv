@@ -1,0 +1,15 @@
+rule,layer,dimension,reports,share
+age missing,reporting,completeness,151800,0.36022439274425494
+sex missing,reporting,completeness,76093,0.1805701891771317
+event date missing,reporting,completeness,235937,0.559883152509231
+outcome missing,reporting,completeness,201401,0.4779285436303405
+indication missing,reporting,completeness,119686,0.2840172376152101
+dose not calculable,reporting,completeness,282430,0.670211958120948
+age > 120 years,reporting,accuracy,5,1.1865098575238964e-05
+adult age sent in days/hours,reporting,validity,0,0.0
+event after FDA receipt,reporting,accuracy,2,4.746039430095585e-06
+event before drug start,reporting,consistency,17835,0.04232280661787738
+partial event date,reporting,validity,0,0.0
+weight implausible,reporting,accuracy,26,6.169851259124261e-05
+expedited report late (>15 days),reporting,timeliness,10298,0.024437357025562167
+submitted by a lawyer,reporting,outside pressure,3209,0.0076150202655883665

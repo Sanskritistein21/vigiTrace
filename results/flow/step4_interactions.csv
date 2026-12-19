@@ -1,0 +1,61 @@
+drug,pt,fix_1,fix_2,interaction
+DUPILUMAB,Conjunctivitis,hidden_duplicates,name_variants,-0.0007092429608260471
+DUPILUMAB,Conjunctivitis,hidden_duplicates,term_variants,-0.0054398816813151125
+DUPILUMAB,Conjunctivitis,hidden_duplicates,sender_burst,-0.06958625012164939
+DUPILUMAB,Conjunctivitis,name_variants,term_variants,-0.012851624123069023
+DUPILUMAB,Conjunctivitis,name_variants,sender_burst,-0.017216956492709674
+DUPILUMAB,Conjunctivitis,term_variants,sender_burst,-0.030947898971746282
+TIRZEPATIDE,Nausea,hidden_duplicates,name_variants,-0.003517006992211691
+TIRZEPATIDE,Nausea,hidden_duplicates,term_variants,-0.009904916640007698
+TIRZEPATIDE,Nausea,hidden_duplicates,sender_burst,-0.2000479728141152
+TIRZEPATIDE,Nausea,name_variants,term_variants,-0.010502857183972147
+TIRZEPATIDE,Nausea,name_variants,sender_burst,-0.005097111577868518
+TIRZEPATIDE,Nausea,term_variants,sender_burst,-0.019792915426683374
+SEMAGLUTIDE,Vomiting,hidden_duplicates,name_variants,-0.007573667643124356
+SEMAGLUTIDE,Vomiting,hidden_duplicates,term_variants,-0.014549189376840427
+SEMAGLUTIDE,Vomiting,hidden_duplicates,sender_burst,-0.15781263732277812
+SEMAGLUTIDE,Vomiting,name_variants,term_variants,-0.011093304421161704
+SEMAGLUTIDE,Vomiting,name_variants,sender_burst,-0.00956871440791903
+SEMAGLUTIDE,Vomiting,term_variants,sender_burst,-0.021749562367560166
+UPADACITINIB,Herpes zoster,hidden_duplicates,name_variants,0.009518353993753077
+UPADACITINIB,Herpes zoster,hidden_duplicates,term_variants,0.015860031356494903
+UPADACITINIB,Herpes zoster,hidden_duplicates,sender_burst,0.0054646305127793076
+UPADACITINIB,Herpes zoster,name_variants,term_variants,0.01070773343441674
+UPADACITINIB,Herpes zoster,name_variants,sender_burst,-0.016079964452821484
+UPADACITINIB,Herpes zoster,term_variants,sender_burst,-0.0353217612469833
+PEMBROLIZUMAB,Hypothyroidism,hidden_duplicates,name_variants,0.028688918237187812
+PEMBROLIZUMAB,Hypothyroidism,hidden_duplicates,term_variants,-0.008528952611775404
+PEMBROLIZUMAB,Hypothyroidism,hidden_duplicates,sender_burst,-0.016181228393770855
+PEMBROLIZUMAB,Hypothyroidism,name_variants,term_variants,-0.00824270549798663
+PEMBROLIZUMAB,Hypothyroidism,name_variants,sender_burst,-0.014676559390612702
+PEMBROLIZUMAB,Hypothyroidism,term_variants,sender_burst,-0.03283578188762355
+PEMBROLIZUMAB,Pneumonitis,hidden_duplicates,name_variants,-0.008082049130565462
+PEMBROLIZUMAB,Pneumonitis,hidden_duplicates,term_variants,-0.04053911181277251
+PEMBROLIZUMAB,Pneumonitis,hidden_duplicates,sender_burst,0.025453549153022743
+PEMBROLIZUMAB,Pneumonitis,name_variants,term_variants,0.006429363923549942
+PEMBROLIZUMAB,Pneumonitis,name_variants,sender_burst,-0.007298323410991384
+PEMBROLIZUMAB,Pneumonitis,term_variants,sender_burst,-0.04966212607409252
+LENALIDOMIDE,Neutropenia,hidden_duplicates,name_variants,-0.0072594131981063015
+LENALIDOMIDE,Neutropenia,hidden_duplicates,term_variants,0.00878604449926701
+LENALIDOMIDE,Neutropenia,hidden_duplicates,sender_burst,-0.008744426998376853
+LENALIDOMIDE,Neutropenia,name_variants,term_variants,-0.014464722828179455
+LENALIDOMIDE,Neutropenia,name_variants,sender_burst,-0.011208934335204979
+LENALIDOMIDE,Neutropenia,term_variants,sender_burst,-0.029122276553415146
+EVOLOCUMAB,Myalgia,hidden_duplicates,name_variants,-0.018291768454240093
+EVOLOCUMAB,Myalgia,hidden_duplicates,term_variants,0.0127666489226854
+EVOLOCUMAB,Myalgia,hidden_duplicates,sender_burst,0.005872091054310228
+EVOLOCUMAB,Myalgia,name_variants,term_variants,-0.048898334045033534
+EVOLOCUMAB,Myalgia,name_variants,sender_burst,-0.02887081419760125
+EVOLOCUMAB,Myalgia,term_variants,sender_burst,-0.028534926971891823
+RITUXIMAB,Infusion related reaction,hidden_duplicates,name_variants,0.013429251516599534
+RITUXIMAB,Infusion related reaction,hidden_duplicates,term_variants,0.024639495063328704
+RITUXIMAB,Infusion related reaction,hidden_duplicates,sender_burst,0.012116868200739834
+RITUXIMAB,Infusion related reaction,name_variants,term_variants,0.004981424172146494
+RITUXIMAB,Infusion related reaction,name_variants,sender_burst,-0.005712546366286744
+RITUXIMAB,Infusion related reaction,term_variants,sender_burst,-0.03518535956133332
+ADALIMUMAB,Injection site pain,hidden_duplicates,name_variants,-0.013646833207181741
+ADALIMUMAB,Injection site pain,hidden_duplicates,term_variants,0.008257266683780615
+ADALIMUMAB,Injection site pain,hidden_duplicates,sender_burst,-0.01893039701403721
+ADALIMUMAB,Injection site pain,name_variants,term_variants,-0.00036654224270488145
+ADALIMUMAB,Injection site pain,name_variants,sender_burst,-0.02324847232455468
+ADALIMUMAB,Injection site pain,term_variants,sender_burst,-0.03911006186482156

@@ -1,0 +1,6 @@
+rept_cod,reports,avg_completeness,share_well_documented,share_age_missing
+PER,202688,0.318,0.015,0.439
+EXP,197457,0.504,0.219,0.275
+DIR,14869,0.366,0.179,0.376
+30DAY,6210,0.239,0.003,0.447
+5DAY,180,0.156,0.006,0.85

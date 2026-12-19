@@ -1,0 +1,80 @@
+drug,pt,error,label,planted,caught_streamA,caught_vigiTrace,caught_means
+DUPILUMAB,Conjunctivitis,BAD_AGE,Impossible age,26,0,26,impossible age found and blanked
+DUPILUMAB,Conjunctivitis,BURST,Sender burst,78,0,78,removed
+DUPILUMAB,Conjunctivitis,DATE_ERR,Impossible event date,26,0,26,flagged (a date cannot be corrected)
+DUPILUMAB,Conjunctivitis,DUP,Duplicate report,78,20,40,removed as a duplicate
+DUPILUMAB,Conjunctivitis,MISS_AGE,Missing age,107,0,107,flagged (an age cannot be restored)
+DUPILUMAB,Conjunctivitis,NAME_VAR,Misspelled drug name,4503,0,4416,counted under the right drug
+DUPILUMAB,Conjunctivitis,OLD_VERSION,Old case version left in,52,52,52,removed
+DUPILUMAB,Conjunctivitis,REAC_VARIANT,Misspelled reaction,52,0,46,counted under the right reaction
+TIRZEPATIDE,Nausea,BAD_AGE,Impossible age,263,0,248,impossible age found and blanked
+TIRZEPATIDE,Nausea,BURST,Sender burst,790,0,790,removed
+TIRZEPATIDE,Nausea,DATE_ERR,Impossible event date,263,0,263,flagged (a date cannot be corrected)
+TIRZEPATIDE,Nausea,DUP,Duplicate report,790,50,337,removed as a duplicate
+TIRZEPATIDE,Nausea,MISS_AGE,Missing age,606,0,606,flagged (an age cannot be restored)
+TIRZEPATIDE,Nausea,NAME_VAR,Misspelled drug name,1928,0,1892,counted under the right drug
+TIRZEPATIDE,Nausea,OLD_VERSION,Old case version left in,526,526,526,removed
+TIRZEPATIDE,Nausea,REAC_VARIANT,Misspelled reaction,526,0,427,counted under the right reaction
+SEMAGLUTIDE,Vomiting,BAD_AGE,Impossible age,83,0,83,impossible age found and blanked
+SEMAGLUTIDE,Vomiting,BURST,Sender burst,250,0,250,removed
+SEMAGLUTIDE,Vomiting,DATE_ERR,Impossible event date,83,0,83,flagged (a date cannot be corrected)
+SEMAGLUTIDE,Vomiting,DUP,Duplicate report,250,84,186,removed as a duplicate
+SEMAGLUTIDE,Vomiting,MISS_AGE,Missing age,387,0,387,flagged (an age cannot be restored)
+SEMAGLUTIDE,Vomiting,NAME_VAR,Misspelled drug name,1021,0,988,counted under the right drug
+SEMAGLUTIDE,Vomiting,OLD_VERSION,Old case version left in,167,167,167,removed
+SEMAGLUTIDE,Vomiting,REAC_VARIANT,Misspelled reaction,167,0,134,counted under the right reaction
+UPADACITINIB,Herpes zoster,BAD_AGE,Impossible age,6,0,6,impossible age found and blanked
+UPADACITINIB,Herpes zoster,BURST,Sender burst,16,0,16,removed
+UPADACITINIB,Herpes zoster,DATE_ERR,Impossible event date,6,0,6,flagged (a date cannot be corrected)
+UPADACITINIB,Herpes zoster,DUP,Duplicate report,16,4,8,removed as a duplicate
+UPADACITINIB,Herpes zoster,MISS_AGE,Missing age,20,0,20,flagged (an age cannot be restored)
+UPADACITINIB,Herpes zoster,NAME_VAR,Misspelled drug name,437,0,434,counted under the right drug
+UPADACITINIB,Herpes zoster,OLD_VERSION,Old case version left in,11,11,11,removed
+UPADACITINIB,Herpes zoster,REAC_VARIANT,Misspelled reaction,11,0,9,counted under the right reaction
+PEMBROLIZUMAB,Hypothyroidism,BAD_AGE,Impossible age,9,0,9,impossible age found and blanked
+PEMBROLIZUMAB,Hypothyroidism,BURST,Sender burst,27,0,27,removed
+PEMBROLIZUMAB,Hypothyroidism,DATE_ERR,Impossible event date,9,0,9,flagged (a date cannot be corrected)
+PEMBROLIZUMAB,Hypothyroidism,DUP,Duplicate report,27,8,26,removed as a duplicate
+PEMBROLIZUMAB,Hypothyroidism,MISS_AGE,Missing age,53,0,53,flagged (an age cannot be restored)
+PEMBROLIZUMAB,Hypothyroidism,NAME_VAR,Misspelled drug name,268,0,252,counted under the right drug
+PEMBROLIZUMAB,Hypothyroidism,OLD_VERSION,Old case version left in,18,18,18,removed
+PEMBROLIZUMAB,Hypothyroidism,REAC_VARIANT,Misspelled reaction,18,0,14,counted under the right reaction
+PEMBROLIZUMAB,Pneumonitis,BAD_AGE,Impossible age,3,0,3,impossible age found and blanked
+PEMBROLIZUMAB,Pneumonitis,BURST,Sender burst,9,0,9,removed
+PEMBROLIZUMAB,Pneumonitis,DATE_ERR,Impossible event date,3,0,3,flagged (a date cannot be corrected)
+PEMBROLIZUMAB,Pneumonitis,DUP,Duplicate report,9,6,9,removed as a duplicate
+PEMBROLIZUMAB,Pneumonitis,MISS_AGE,Missing age,17,0,17,flagged (an age cannot be restored)
+PEMBROLIZUMAB,Pneumonitis,OLD_VERSION,Old case version left in,6,6,6,removed
+PEMBROLIZUMAB,Pneumonitis,REAC_VARIANT,Misspelled reaction,6,0,6,counted under the right reaction
+LENALIDOMIDE,Neutropenia,BAD_AGE,Impossible age,17,0,17,impossible age found and blanked
+LENALIDOMIDE,Neutropenia,BURST,Sender burst,52,0,52,removed
+LENALIDOMIDE,Neutropenia,DATE_ERR,Impossible event date,17,0,17,flagged (a date cannot be corrected)
+LENALIDOMIDE,Neutropenia,DUP,Duplicate report,52,18,47,removed as a duplicate
+LENALIDOMIDE,Neutropenia,MISS_AGE,Missing age,91,0,91,flagged (an age cannot be restored)
+LENALIDOMIDE,Neutropenia,NAME_VAR,Misspelled drug name,596,0,578,counted under the right drug
+LENALIDOMIDE,Neutropenia,OLD_VERSION,Old case version left in,35,35,35,removed
+LENALIDOMIDE,Neutropenia,REAC_VARIANT,Misspelled reaction,35,0,24,counted under the right reaction
+EVOLOCUMAB,Myalgia,BAD_AGE,Impossible age,6,0,6,impossible age found and blanked
+EVOLOCUMAB,Myalgia,BURST,Sender burst,17,0,17,removed
+EVOLOCUMAB,Myalgia,DATE_ERR,Impossible event date,6,0,6,flagged (a date cannot be corrected)
+EVOLOCUMAB,Myalgia,DUP,Duplicate report,17,4,11,removed as a duplicate
+EVOLOCUMAB,Myalgia,MISS_AGE,Missing age,18,0,18,flagged (an age cannot be restored)
+EVOLOCUMAB,Myalgia,NAME_VAR,Misspelled drug name,346,0,345,counted under the right drug
+EVOLOCUMAB,Myalgia,OLD_VERSION,Old case version left in,11,11,11,removed
+EVOLOCUMAB,Myalgia,REAC_VARIANT,Misspelled reaction,11,0,9,counted under the right reaction
+RITUXIMAB,Infusion related reaction,BAD_AGE,Impossible age,9,0,9,impossible age found and blanked
+RITUXIMAB,Infusion related reaction,BURST,Sender burst,28,0,28,removed
+RITUXIMAB,Infusion related reaction,DATE_ERR,Impossible event date,9,0,9,flagged (a date cannot be corrected)
+RITUXIMAB,Infusion related reaction,DUP,Duplicate report,28,0,27,removed as a duplicate
+RITUXIMAB,Infusion related reaction,MISS_AGE,Missing age,44,0,44,flagged (an age cannot be restored)
+RITUXIMAB,Infusion related reaction,NAME_VAR,Misspelled drug name,229,0,218,counted under the right drug
+RITUXIMAB,Infusion related reaction,OLD_VERSION,Old case version left in,19,19,19,removed
+RITUXIMAB,Infusion related reaction,REAC_VARIANT,Misspelled reaction,19,0,12,counted under the right reaction
+ADALIMUMAB,Injection site pain,BAD_AGE,Impossible age,6,0,5,impossible age found and blanked
+ADALIMUMAB,Injection site pain,BURST,Sender burst,19,0,19,removed
+ADALIMUMAB,Injection site pain,DATE_ERR,Impossible event date,6,0,6,flagged (a date cannot be corrected)
+ADALIMUMAB,Injection site pain,DUP,Duplicate report,19,4,15,removed as a duplicate
+ADALIMUMAB,Injection site pain,MISS_AGE,Missing age,28,0,28,flagged (an age cannot be restored)
+ADALIMUMAB,Injection site pain,NAME_VAR,Misspelled drug name,310,0,298,counted under the right drug
+ADALIMUMAB,Injection site pain,OLD_VERSION,Old case version left in,13,13,13,removed
+ADALIMUMAB,Injection site pain,REAC_VARIANT,Misspelled reaction,13,0,10,counted under the right reaction

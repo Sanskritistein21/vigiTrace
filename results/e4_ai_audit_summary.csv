@@ -1,0 +1,4 @@
+profile,reports,claims,source_reactions,invented,dropped,flagged,flagged_true,reports_inconsistent,checker_precision,checker_recall,omission_rate
+careful,2000,6322,6438,74,190,74,74,349,1.0,1.0,0.029512270891581236
+sloppy,2000,5650,6438,526,1318,525,525,1338,1.0,0.9980988593155894,0.204721963342653
+typical,2000,6186,6438,184,436,184,184,710,1.0,1.0,0.06772289530910221

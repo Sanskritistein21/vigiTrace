@@ -1,0 +1,9 @@
+error,label,caught_means,planted,caught_streamA,caught_vigiTrace,streamA_pct,vigiTrace_pct
+BAD_AGE,Impossible age,impossible age found and blanked,428,0,412,0.0,96.26168224299066
+BURST,Sender burst,removed,1286,0,1286,0.0,100.0
+DATE_ERR,Impossible event date,flagged (a date cannot be corrected),428,0,428,0.0,100.0
+DUP,Duplicate report,removed as a duplicate,1286,198,706,15.396578538102643,54.89891135303266
+MISS_AGE,Missing age,flagged (an age cannot be restored),1371,0,1371,0.0,100.0
+NAME_VAR,Misspelled drug name,counted under the right drug,9638,0,9421,0.0,97.74849553849346
+OLD_VERSION,Old case version left in,removed,858,858,858,100.0,100.0
+REAC_VARIANT,Misspelled reaction,counted under the right reaction,858,0,691,0.0,80.53613053613054

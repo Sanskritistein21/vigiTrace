@@ -1,0 +1,48 @@
+== e2
+  DUPILUMAB Conjunctivitis DUP x0.5: ROR 7.36 -> 7.93
+  DUPILUMAB Conjunctivitis DUP x1.0: ROR 7.36 -> 8.61
+  DUPILUMAB Conjunctivitis DUP x2.0: ROR 7.36 -> 9.78
+  DUPILUMAB Conjunctivitis MISS_AGE x0.5: ROR 7.36 -> 7.36
+  DUPILUMAB Conjunctivitis MISS_AGE x1.0: ROR 7.36 -> 7.33
+  DUPILUMAB Conjunctivitis MISS_AGE x2.0: ROR 7.36 -> 7.36
+  DUPILUMAB Conjunctivitis NAME_VAR x0.5: ROR 7.36 -> 7.06
+  DUPILUMAB Conjunctivitis NAME_VAR x1.0: ROR 7.36 -> 6.68
+  DUPILUMAB Conjunctivitis NAME_VAR x2.0: ROR 7.36 -> 6.43
+  DUPILUMAB Conjunctivitis BATCH x0.5: ROR 7.36 -> 8.47
+  DUPILUMAB Conjunctivitis BATCH x1.0: ROR 7.36 -> 9.58
+  DUPILUMAB Conjunctivitis BATCH x2.0: ROR 7.36 -> 11.78
+  DUPILUMAB Conjunctivitis AI_HALLUC x0.5: ROR 7.36 -> 13.81
+  DUPILUMAB Conjunctivitis AI_HALLUC x1.0: ROR 7.36 -> 20.31
+  DUPILUMAB Conjunctivitis AI_HALLUC x2.0: ROR 7.36 -> 33.52
+  PEMBROLIZUMAB Hypothyroidism DUP x0.5: ROR 23.54 -> 25.96
+  PEMBROLIZUMAB Hypothyroidism DUP x1.0: ROR 23.54 -> 26.53
+  PEMBROLIZUMAB Hypothyroidism DUP x2.0: ROR 23.54 -> 32.11
+  PEMBROLIZUMAB Hypothyroidism MISS_AGE x0.5: ROR 23.54 -> 23.50
+  PEMBROLIZUMAB Hypothyroidism MISS_AGE x1.0: ROR 23.54 -> 23.76
+  PEMBROLIZUMAB Hypothyroidism MISS_AGE x2.0: ROR 23.54 -> 24.03
+  PEMBROLIZUMAB Hypothyroidism NAME_VAR x0.5: ROR 23.54 -> 23.84
+  PEMBROLIZUMAB Hypothyroidism NAME_VAR x1.0: ROR 23.54 -> 23.17
+  PEMBROLIZUMAB Hypothyroidism NAME_VAR x2.0: ROR 23.54 -> 21.04
+  PEMBROLIZUMAB Hypothyroidism BATCH x0.5: ROR 23.54 -> 27.24
+  PEMBROLIZUMAB Hypothyroidism BATCH x1.0: ROR 23.54 -> 30.68
+  PEMBROLIZUMAB Hypothyroidism BATCH x2.0: ROR 23.54 -> 38.08
+  PEMBROLIZUMAB Hypothyroidism AI_HALLUC x0.5: ROR 23.54 -> 27.12
+  PEMBROLIZUMAB Hypothyroidism AI_HALLUC x1.0: ROR 23.54 -> 30.73
+  PEMBROLIZUMAB Hypothyroidism AI_HALLUC x2.0: ROR 23.54 -> 38.07
+  ADALIMUMAB Injection site pain DUP x0.5: ROR 0.98 -> 0.99
+  ADALIMUMAB Injection site pain DUP x1.0: ROR 0.98 -> 1.05
+  ADALIMUMAB Injection site pain DUP x2.0: ROR 0.98 -> 1.16
+  ADALIMUMAB Injection site pain MISS_AGE x0.5: ROR 0.98 -> 0.98
+  ADALIMUMAB Injection site pain MISS_AGE x1.0: ROR 0.98 -> 0.98
+  ADALIMUMAB Injection site pain MISS_AGE x2.0: ROR 0.98 -> 0.98
+  ADALIMUMAB Injection site pain NAME_VAR x0.5: ROR 0.98 -> 1.00
+  ADALIMUMAB Injection site pain NAME_VAR x1.0: ROR 0.98 -> 0.93
+  ADALIMUMAB Injection site pain NAME_VAR x2.0: ROR 0.98 -> 0.93
+  ADALIMUMAB Injection site pain BATCH x0.5: ROR 0.98 -> 1.13
+  ADALIMUMAB Injection site pain BATCH x1.0: ROR 0.98 -> 1.27
+  ADALIMUMAB Injection site pain BATCH x2.0: ROR 0.98 -> 1.56
+  ADALIMUMAB Injection site pain AI_HALLUC x0.5: ROR 0.98 -> 1.21
+  ADALIMUMAB Injection site pain AI_HALLUC x1.0: ROR 0.98 -> 1.45
+  ADALIMUMAB Injection site pain AI_HALLUC x2.0: ROR 0.98 -> 1.95
+  wrote results/e2_dose_response.csv (45 rows)
+== e2 done in 893s

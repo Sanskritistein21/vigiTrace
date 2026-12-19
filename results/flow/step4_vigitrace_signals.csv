@@ -1,0 +1,11 @@
+drug,pt,a_before,ROR_before,signal_before,a_fixed,ROR_fixed,signal_fixed,fix_order
+DUPILUMAB,Conjunctivitis,328,9.700399482921878,True,297,8.522117615608966,True,sender_burst > term_variants > hidden_duplicates > name_variants
+TIRZEPATIDE,Nausea,3438,5.910371783431297,True,2850,5.100151701153739,True,term_variants > hidden_duplicates > sender_burst > name_variants
+SEMAGLUTIDE,Vomiting,1088,5.449671833747945,True,893,4.239821086575088,True,hidden_duplicates > term_variants > sender_burst > name_variants
+UPADACITINIB,Herpes zoster,70,8.10679517169655,True,63,6.5857865182944035,True,sender_burst > term_variants > hidden_duplicates > name_variants
+PEMBROLIZUMAB,Hypothyroidism,117,33.822266646292654,True,91,24.539475883453033,True,sender_burst > hidden_duplicates > term_variants > name_variants
+PEMBROLIZUMAB,Pneumonitis,37,9.75566314176892,True,29,7.153677729061528,True,sender_burst > term_variants > hidden_duplicates > name_variants
+LENALIDOMIDE,Neutropenia,219,6.34811112305044,True,174,5.008611324622086,True,hidden_duplicates > sender_burst > term_variants > name_variants
+EVOLOCUMAB,Myalgia,73,3.353724515697823,True,63,2.614173720096397,True,sender_burst > hidden_duplicates > term_variants > name_variants
+RITUXIMAB,Infusion related reaction,127,18.196084563139728,True,88,12.188934972772085,True,sender_burst > hidden_duplicates > term_variants > name_variants
+ADALIMUMAB,Injection site pain,79,1.3360567839067585,True,67,1.0419866002084817,False,sender_burst > term_variants > hidden_duplicates > name_variants

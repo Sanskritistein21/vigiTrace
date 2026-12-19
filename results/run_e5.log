@@ -1,0 +1,26 @@
+== e5
+  DUPILUMAB Conjunctivitis [DUP+MISS_AGE+NAME_VAR+BATCH+AI_HALLUC]: clean 7.36 corrupted 19.50 repaired 9.12
+  DUPILUMAB Conjunctivitis [NAME_VAR]: clean 7.36 corrupted 6.68 repaired 7.84
+  TIRZEPATIDE Nausea [DUP+MISS_AGE+NAME_VAR+BATCH+AI_HALLUC]: clean 4.27 corrupted 7.15 repaired 5.02
+  TIRZEPATIDE Nausea [MISS_AGE]: clean 4.27 corrupted 4.27 repaired 4.25
+  SEMAGLUTIDE Vomiting [DUP+MISS_AGE+NAME_VAR+BATCH+AI_HALLUC]: clean 3.89 corrupted 6.50 repaired 4.20
+  SEMAGLUTIDE Vomiting [AI_HALLUC+BATCH+MISS_AGE+NAME_VAR]: clean 3.89 corrupted 5.65 repaired 3.82
+  UPADACITINIB Herpes zoster [DUP+MISS_AGE+NAME_VAR+BATCH+AI_HALLUC]: clean 5.74 corrupted 13.29 repaired 7.98
+  UPADACITINIB Herpes zoster [AI_HALLUC+DUP]: clean 5.74 corrupted 10.86 repaired 6.37
+  PEMBROLIZUMAB Hypothyroidism [DUP+MISS_AGE+NAME_VAR+BATCH+AI_HALLUC]: clean 23.54 corrupted 45.06 repaired 25.84
+  PEMBROLIZUMAB Hypothyroidism [NAME_VAR]: clean 23.54 corrupted 23.17 repaired 23.54
+  PEMBROLIZUMAB Pneumonitis [DUP+MISS_AGE+NAME_VAR+BATCH+AI_HALLUC]: clean 7.00 corrupted 18.37 repaired 9.97
+  PEMBROLIZUMAB Pneumonitis [BATCH]: clean 7.00 corrupted 9.18 repaired 9.18
+  LENALIDOMIDE Neutropenia [DUP+MISS_AGE+NAME_VAR+BATCH+AI_HALLUC]: clean 4.44 corrupted 8.49 repaired 5.18
+  LENALIDOMIDE Neutropenia [BATCH]: clean 4.44 corrupted 5.80 repaired 4.76
+  EVOLOCUMAB Myalgia [DUP+MISS_AGE+NAME_VAR+BATCH+AI_HALLUC]: clean 2.32 corrupted 5.18 repaired 3.43
+  EVOLOCUMAB Myalgia [AI_HALLUC+BATCH+MISS_AGE]: clean 2.32 corrupted 4.47 repaired 3.02
+  RITUXIMAB Infusion related reaction [DUP+MISS_AGE+NAME_VAR+BATCH+AI_HALLUC]: clean 12.18 corrupted 21.73 repaired 14.91
+  RITUXIMAB Infusion related reaction [AI_HALLUC+BATCH+NAME_VAR]: clean 12.18 corrupted 19.00 repaired 12.14
+  ADALIMUMAB Injection site pain [DUP+MISS_AGE+NAME_VAR+BATCH+AI_HALLUC]: clean 0.98 corrupted 1.95 repaired 1.07
+  ADALIMUMAB Injection site pain [NAME_VAR]: clean 0.98 corrupted 0.93 repaired 0.97
+  wrote results/e5_detection.csv (100 rows)
+  wrote results/e5_repair_attribution.csv (20 rows)
+  wrote results/e6_repair_order.csv (219 rows)
+== e5 done in 2666s
+DONE

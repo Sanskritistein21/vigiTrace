@@ -1,0 +1,9 @@
+error,n,dimension
+BAD_AGE,428,validity
+BURST,1286,outside pressure
+DATE_ERR,428,consistency
+DUP,1286,uniqueness
+MISS_AGE,1371,completeness
+NAME_VAR,9638,standardisation (drug)
+OLD_VERSION,858,uniqueness
+REAC_VARIANT,858,standardisation (reaction)

@@ -1,0 +1,111 @@
+drug,pt,measure,value
+DUPILUMAB,Conjunctivitis,completeness: average vigiGrade score,0.3605863110539849
+DUPILUMAB,Conjunctivitis,completeness: well-documented (score > 0.8),0.02570694087403599
+DUPILUMAB,Conjunctivitis,completeness: age missing,0.42930591259640105
+DUPILUMAB,Conjunctivitis,validity: impossible age (> 120 years),0.08108108108108109
+DUPILUMAB,Conjunctivitis,consistency: event date after FDA receipt or before drug start,0.4396551724137931
+DUPILUMAB,Conjunctivitis,timeliness: expedited report sent late,0.003215434083601286
+DUPILUMAB,Conjunctivitis,uniqueness: duplicates or old versions removed,0.21079691516709512
+DUPILUMAB,Conjunctivitis,standardisation: misspelled drug names (share of the drug's reports),0.11043742942707055
+DUPILUMAB,Conjunctivitis,standardisation: reaction names that are not MedDRA terms,0.12339331619537275
+DUPILUMAB,Conjunctivitis,outside pressure: reports from a sender burst,0.20051413881748073
+DUPILUMAB,Conjunctivitis,AI fidelity: AI notes that changed this signal,0.0
+TIRZEPATIDE,Nausea,completeness: average vigiGrade score,0.2995841504859252
+TIRZEPATIDE,Nausea,completeness: well-documented (score > 0.8),0.03887366060304012
+TIRZEPATIDE,Nausea,completeness: age missing,0.6095190630451034
+TIRZEPATIDE,Nausea,validity: impossible age (> 120 years),0.11805998723675813
+TIRZEPATIDE,Nausea,consistency: event date after FDA receipt or before drug start,0.58004158004158
+TIRZEPATIDE,Nausea,timeliness: expedited report sent late,0.003102699348433137
+TIRZEPATIDE,Nausea,uniqueness: duplicates or old versions removed,0.17742337403438824
+TIRZEPATIDE,Nausea,standardisation: misspelled drug names (share of the drug's reports),0.09910558239950652
+TIRZEPATIDE,Nausea,standardisation: reaction names that are not MedDRA terms,0.1171193620732619
+TIRZEPATIDE,Nausea,outside pressure: reports from a sender burst,0.654373286817842
+TIRZEPATIDE,Nausea,AI fidelity: AI notes that changed this signal,0.0
+SEMAGLUTIDE,Vomiting,completeness: average vigiGrade score,0.4565692111067511
+SEMAGLUTIDE,Vomiting,completeness: well-documented (score > 0.8),0.1577708006279435
+SEMAGLUTIDE,Vomiting,completeness: age missing,0.4262166405023548
+SEMAGLUTIDE,Vomiting,validity: impossible age (> 120 years),0.07660738714090287
+SEMAGLUTIDE,Vomiting,consistency: event date after FDA receipt or before drug start,0.3220640569395018
+SEMAGLUTIDE,Vomiting,timeliness: expedited report sent late,0.091796875
+SEMAGLUTIDE,Vomiting,uniqueness: duplicates or old versions removed,0.24332810047095763
+SEMAGLUTIDE,Vomiting,standardisation: misspelled drug names (share of the drug's reports),0.10363377994315875
+SEMAGLUTIDE,Vomiting,standardisation: reaction names that are not MedDRA terms,0.11616954474097331
+SEMAGLUTIDE,Vomiting,outside pressure: reports from a sender burst,0.23547880690737832
+SEMAGLUTIDE,Vomiting,AI fidelity: AI notes that changed this signal,0.0
+UPADACITINIB,Herpes zoster,completeness: average vigiGrade score,0.39464758841463415
+UPADACITINIB,Herpes zoster,completeness: well-documented (score > 0.8),0.18292682926829268
+UPADACITINIB,Herpes zoster,completeness: age missing,0.5
+UPADACITINIB,Herpes zoster,validity: impossible age (> 120 years),0.0975609756097561
+UPADACITINIB,Herpes zoster,consistency: event date after FDA receipt or before drug start,0.47368421052631576
+UPADACITINIB,Herpes zoster,timeliness: expedited report sent late,0.0
+UPADACITINIB,Herpes zoster,uniqueness: duplicates or old versions removed,0.1951219512195122
+UPADACITINIB,Herpes zoster,standardisation: misspelled drug names (share of the drug's reports),0.10971313537996981
+UPADACITINIB,Herpes zoster,standardisation: reaction names that are not MedDRA terms,0.13414634146341464
+UPADACITINIB,Herpes zoster,outside pressure: reports from a sender burst,0.1951219512195122
+UPADACITINIB,Herpes zoster,AI fidelity: AI notes that changed this signal,0.0
+PEMBROLIZUMAB,Hypothyroidism,completeness: average vigiGrade score,0.477949275362319
+PEMBROLIZUMAB,Hypothyroidism,completeness: well-documented (score > 0.8),0.16666666666666666
+PEMBROLIZUMAB,Hypothyroidism,completeness: age missing,0.3333333333333333
+PEMBROLIZUMAB,Hypothyroidism,validity: impossible age (> 120 years),0.05434782608695652
+PEMBROLIZUMAB,Hypothyroidism,consistency: event date after FDA receipt or before drug start,0.3
+PEMBROLIZUMAB,Hypothyroidism,timeliness: expedited report sent late,0.0
+PEMBROLIZUMAB,Hypothyroidism,uniqueness: duplicates or old versions removed,0.2753623188405797
+PEMBROLIZUMAB,Hypothyroidism,standardisation: misspelled drug names (share of the drug's reports),0.10685805422647528
+PEMBROLIZUMAB,Hypothyroidism,standardisation: reaction names that are not MedDRA terms,0.11594202898550725
+PEMBROLIZUMAB,Hypothyroidism,outside pressure: reports from a sender burst,0.1956521739130435
+PEMBROLIZUMAB,Hypothyroidism,AI fidelity: AI notes that changed this signal,0.0
+PEMBROLIZUMAB,Pneumonitis,completeness: average vigiGrade score,0.48748958333333353
+PEMBROLIZUMAB,Pneumonitis,completeness: well-documented (score > 0.8),0.14583333333333334
+PEMBROLIZUMAB,Pneumonitis,completeness: age missing,0.3333333333333333
+PEMBROLIZUMAB,Pneumonitis,validity: impossible age (> 120 years),0.0625
+PEMBROLIZUMAB,Pneumonitis,consistency: event date after FDA receipt or before drug start,0.3
+PEMBROLIZUMAB,Pneumonitis,timeliness: expedited report sent late,0.0
+PEMBROLIZUMAB,Pneumonitis,uniqueness: duplicates or old versions removed,0.3541666666666667
+PEMBROLIZUMAB,Pneumonitis,standardisation: misspelled drug names (share of the drug's reports),0.10685805422647528
+PEMBROLIZUMAB,Pneumonitis,standardisation: reaction names that are not MedDRA terms,0.125
+PEMBROLIZUMAB,Pneumonitis,outside pressure: reports from a sender burst,0.75
+PEMBROLIZUMAB,Pneumonitis,AI fidelity: AI notes that changed this signal,0.0
+LENALIDOMIDE,Neutropenia,completeness: average vigiGrade score,0.4854393893129776
+LENALIDOMIDE,Neutropenia,completeness: well-documented (score > 0.8),0.22900763358778625
+LENALIDOMIDE,Neutropenia,completeness: age missing,0.31679389312977096
+LENALIDOMIDE,Neutropenia,validity: impossible age (> 120 years),0.0670391061452514
+LENALIDOMIDE,Neutropenia,consistency: event date after FDA receipt or before drug start,0.3368421052631579
+LENALIDOMIDE,Neutropenia,timeliness: expedited report sent late,0.014285714285714285
+LENALIDOMIDE,Neutropenia,uniqueness: duplicates or old versions removed,0.2633587786259542
+LENALIDOMIDE,Neutropenia,standardisation: misspelled drug names (share of the drug's reports),0.10783778868885252
+LENALIDOMIDE,Neutropenia,standardisation: reaction names that are not MedDRA terms,0.11450381679389313
+LENALIDOMIDE,Neutropenia,outside pressure: reports from a sender burst,1.9198473282442747
+LENALIDOMIDE,Neutropenia,AI fidelity: AI notes that changed this signal,0.0
+EVOLOCUMAB,Myalgia,completeness: average vigiGrade score,0.37117870529411795
+EVOLOCUMAB,Myalgia,completeness: well-documented (score > 0.8),0.12941176470588237
+EVOLOCUMAB,Myalgia,completeness: age missing,0.5058823529411764
+EVOLOCUMAB,Myalgia,validity: impossible age (> 120 years),0.09523809523809523
+EVOLOCUMAB,Myalgia,consistency: event date after FDA receipt or before drug start,0.3333333333333333
+EVOLOCUMAB,Myalgia,timeliness: expedited report sent late,0.0
+EVOLOCUMAB,Myalgia,uniqueness: duplicates or old versions removed,0.23529411764705882
+EVOLOCUMAB,Myalgia,standardisation: misspelled drug names (share of the drug's reports),0.10945903195191395
+EVOLOCUMAB,Myalgia,standardisation: reaction names that are not MedDRA terms,0.08235294117647059
+EVOLOCUMAB,Myalgia,outside pressure: reports from a sender burst,0.2
+EVOLOCUMAB,Myalgia,AI fidelity: AI notes that changed this signal,0.0
+RITUXIMAB,Infusion related reaction,completeness: average vigiGrade score,0.32757910958904135
+RITUXIMAB,Infusion related reaction,completeness: well-documented (score > 0.8),0.04794520547945205
+RITUXIMAB,Infusion related reaction,completeness: age missing,0.4452054794520548
+RITUXIMAB,Infusion related reaction,validity: impossible age (> 120 years),0.07407407407407407
+RITUXIMAB,Infusion related reaction,consistency: event date after FDA receipt or before drug start,0.7142857142857143
+RITUXIMAB,Infusion related reaction,timeliness: expedited report sent late,0.1271186440677966
+RITUXIMAB,Infusion related reaction,uniqueness: duplicates or old versions removed,0.2465753424657534
+RITUXIMAB,Infusion related reaction,standardisation: misspelled drug names (share of the drug's reports),0.10736052508204406
+RITUXIMAB,Infusion related reaction,standardisation: reaction names that are not MedDRA terms,0.13013698630136986
+RITUXIMAB,Infusion related reaction,outside pressure: reports from a sender burst,0.6506849315068494
+RITUXIMAB,Infusion related reaction,AI fidelity: AI notes that changed this signal,0.0
+ADALIMUMAB,Injection site pain,completeness: average vigiGrade score,0.30995
+ADALIMUMAB,Injection site pain,completeness: well-documented (score > 0.8),0.031578947368421054
+ADALIMUMAB,Injection site pain,completeness: age missing,0.4
+ADALIMUMAB,Injection site pain,validity: impossible age (> 120 years),0.08771929824561403
+ADALIMUMAB,Injection site pain,consistency: event date after FDA receipt or before drug start,0.47619047619047616
+ADALIMUMAB,Injection site pain,timeliness: expedited report sent late,0.0
+ADALIMUMAB,Injection site pain,uniqueness: duplicates or old versions removed,0.24210526315789474
+ADALIMUMAB,Injection site pain,standardisation: misspelled drug names (share of the drug's reports),0.1091165082717353
+ADALIMUMAB,Injection site pain,standardisation: reaction names that are not MedDRA terms,0.12631578947368421
+ADALIMUMAB,Injection site pain,outside pressure: reports from a sender burst,0.5368421052631579
+ADALIMUMAB,Injection site pain,AI fidelity: AI notes that changed this signal,0.0

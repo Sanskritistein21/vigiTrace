@@ -1,0 +1,9 @@
+layer,step,rule,rows_changed
+pipeline,P1_deleted,FDA delete list,2.0
+pipeline,P2_version,keep latest caseversion,1.0
+pipeline,P3_drug_std,coded ingredient,1543962.0
+pipeline,P3_drug_std,dictionary,805.0
+pipeline,P3_drug_std,is ingredient name,172.0
+pipeline,P3_drug_std,unmapped,38027.0
+pipeline,P4_dedup,strict duplicate rule,8583.0
+pipeline,P5_age,age > 120 years set to missing,5.0

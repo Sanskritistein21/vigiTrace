@@ -1,0 +1,8 @@
+== e4
+  careful: claims=6322 invented=74 dropped=190 flagged=74 (precision 1.00, recall 1.00) inconsistent reports=17.4%
+  typical: claims=6186 invented=184 dropped=436 flagged=184 (precision 1.00, recall 1.00) inconsistent reports=35.5%
+  sloppy: claims=5650 invented=526 dropped=1318 flagged=525 (precision 1.00, recall 1.00) inconsistent reports=66.9%
+  wrote results/e4_ai_audit_reports.csv (6000 rows)
+  wrote results/e4_ai_audit_summary.csv (3 rows)
+== e4 done in 12s
+E4DONE

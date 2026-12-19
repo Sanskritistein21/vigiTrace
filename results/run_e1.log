@@ -1,0 +1,21 @@
+== e1
+E1a reporting-layer profile
+  wrote results/e1_rules.csv (14 rows)
+  wrote results/e1_completeness_by_occp_cod.csv (6 rows)
+  wrote results/e1_completeness_by_rept_cod.csv (5 rows)
+  wrote results/e1_completeness_by_e_sub.csv (2 rows)
+  wrote results/e1_completeness_by_mfr_sndr.csv (185 rows)
+  wrote results/e1_completeness_by_occr_country.csv (38 rows)
+  wrote results/e1_completeness_hist.csv (37 rows)
+  wrote results/e1_event_before_start_by_sender.csv (62 rows)
+  wrote results/e1_late_by_sender.csv (62 rows)
+E1b base pipeline with provenance
+  wrote results/e1_provenance_summary.csv (8 rows)
+  wrote results/e1_base_signals.csv (10 rows)
+E1c real pipeline ablation: Shapley over cleaning steps on real data
+  wrote results/e1_ablation_runs.csv (320 rows)
+  wrote results/e1_ablation_shapley.csv (10 rows)
+E1d real sender bursts (top 40 drugs)
+  wrote results/e1_real_bursts.csv (66 rows)
+== e1 done in 378s
+DONE

@@ -1,0 +1,13 @@
+== e3
+  DUPILUMAB Conjunctivitis: 637s  phi={'DUP': 0.119, 'MISS_AGE': 0.018, 'NAME_VAR': -0.157, 'BATCH': 0.182, 'AI_HALLUC': 0.812}
+  TIRZEPATIDE Nausea: 628s  phi={'DUP': 0.199, 'MISS_AGE': 0.011, 'NAME_VAR': 0.003, 'BATCH': 0.243, 'AI_HALLUC': 0.059}
+  SEMAGLUTIDE Vomiting: 648s  phi={'DUP': 0.131, 'MISS_AGE': 0.032, 'NAME_VAR': 0.004, 'BATCH': 0.245, 'AI_HALLUC': 0.1}
+  UPADACITINIB Herpes zoster: 635s  phi={'DUP': 0.111, 'MISS_AGE': 0.033, 'NAME_VAR': -0.034, 'BATCH': 0.205, 'AI_HALLUC': 0.525}
+  PEMBROLIZUMAB Hypothyroidism: 631s  phi={'DUP': 0.139, 'MISS_AGE': 0.047, 'NAME_VAR': 0.004, 'BATCH': 0.231, 'AI_HALLUC': 0.228}
+  PEMBROLIZUMAB Pneumonitis: 431s  phi={'DUP': 0.123, 'MISS_AGE': 0.029, 'NAME_VAR': 0.047, 'BATCH': 0.205, 'AI_HALLUC': 0.561}
+  LENALIDOMIDE Neutropenia: 482s  phi={'DUP': 0.118, 'MISS_AGE': 0.042, 'NAME_VAR': 0.005, 'BATCH': 0.233, 'AI_HALLUC': 0.25}
+  EVOLOCUMAB Myalgia: 431s  phi={'DUP': 0.169, 'MISS_AGE': 0.021, 'NAME_VAR': 0.01, 'BATCH': 0.213, 'AI_HALLUC': 0.394}
+  RITUXIMAB Infusion related reaction: 529s  phi={'DUP': 0.177, 'MISS_AGE': 0.01, 'NAME_VAR': -0.027, 'BATCH': 0.231, 'AI_HALLUC': 0.189}
+  ADALIMUMAB Injection site pain: 425s  phi={'DUP': 0.098, 'MISS_AGE': 0.032, 'NAME_VAR': -0.016, 'BATCH': 0.223, 'AI_HALLUC': 0.353}
+== e3 done in 5478s
+DONE
