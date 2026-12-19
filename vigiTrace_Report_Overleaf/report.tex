@@ -1,0 +1,202 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper, left=3.17cm, right=3.17cm, top=2.54cm, bottom=2.54cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{chemformula}
+\usepackage{cite}
+\usepackage[colorlinks, linkcolor=black, anchorcolor=black, citecolor=black]{hyperref}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\setlength{\parskip}{0.5em}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{3em}
+\title{vigiTrace\\[0.3cm]\Large A Provenance-Aware Framework for\\ Trustworthy Pharmacovigilance}
+\author{Sanskriti Mehta\\ \large Student number: 251488266\\ MSc Computer Science\\[0.5cm]}
+\begin{document}
+\input{title/title.tex}
+\begin{abstract}
+Drug-safety signals are computed from spontaneous adverse-event reports that pass through three stages before anyone counts them: the reports as they were filled in, the cleaning pipeline, and increasingly an AI step that codes or summarises reports. vigiGrade scores only the first stage, one report at a time. vigiTrace follows a single signal through all three stages. It records the provenance of every change, measures the quality of the reports behind the signal on eight dimensions, finds the problems that moved the signal, and uses Shapley values to say how much each problem moved it, alone and in combination. We built a prototype on the FDA's FAERS release for July--September 2026 (421,404 reports) and ran it next to a published cleaning pipeline on one copy of the data with 16,153 planted errors of eight kinds. Across ten signals, the published pipeline's reporting odds ratios were on average 33\% away from the true values; after vigiTrace's fixes they were 10\% away. A real language model (Llama~3.2) coding 1,101 reports invented few reactions (1.6\%) but left out 25\% of the reactions that were in the reports.
+\end{abstract}
+\tableofcontents
+\newpage
+\section{Introduction}
+Regulators such as the FDA and the WHO screen millions of individual case safety reports with disproportionality statistics. A drug--reaction pair that is reported more often than expected becomes a signal for clinical review. The reports themselves are messy: in the quarter we studied, 36\% have no age and 56\% have no event date, the same case can arrive twice through different routes, and one company can send thousands of reports in a few days. AI tools are now part of the processing as well; the FDA's assistant Elsa, for example, is used to summarise adverse-event reports \cite{elsa}.
+
+The vigiGrade paper \cite{vigigrade} gives each report a completeness score and shows that only a minority of reports are well documented. It does not say where a problem came from, whether it changed a signal, or what to fix. vigiTrace asks those questions for one signal at a time:
+\begin{enumerate}
+\item Which reporting, cleaning and AI problems moved this signal, and by how much?
+\item Do problems interact, so that two of them together move the signal more than each alone (a ``domino effect'')?
+\item Without an answer key, can the problems be found, fixed and ranked, and the true signal recovered?
+\item Does this find what a standard published pipeline misses?
+\end{enumerate}
+
+\paragraph{Contributions.} (i) A per-signal data-quality scorecard over eight dimensions; (ii) provenance for every change, including a method to rebuild the change history of third-party tools that keep none, by comparing their input and output; (iii) exact Shapley attribution of a signal's distortion to the fixes that remove it, with pairwise interaction indices; (iv) two detectors that standard tools lack, probabilistic duplicate linkage and a per-signal burst test; (v) a claim-by-claim check of AI output against the source report; and (vi) an evaluation on real FDA data with a planted-error answer key.
+
+\section{Background}
+\textbf{Disproportionality.} For a drug and a reaction, let $a$ be the reports with both, $b$ the drug with other reactions, $c$ other drugs with the reaction and $d$ the rest. The reporting odds ratio is
+\begin{gather*} \mathrm{ROR} = \frac{a/b}{c/d}, \\ 95\%\ \mathrm{CI} = \exp\!\Big(\ln \mathrm{ROR} \pm 1.96\sqrt{1/a+1/b+1/c+1/d}\Big). \end{gather*}
+A pair is a signal when $a \ge 3$ and the lower bound is above 1.
+
+\textbf{Data quality and duplicates.} vigiGrade multiplies penalty factors for missing information (time to onset 0.5, indication, outcome, sex and age 0.7, and so on) and calls a report well documented when its score is above 0.8 \cite{vigigrade}. WHO's vigiMatch finds duplicates by weighing how much evidence each agreeing field gives \cite{vigimatch}, in the tradition of Fellegi and Sunter's record linkage.
+
+\textbf{Provenance and Shapley values.} Data provenance records where each value came from and which operations produced it \cite{provenance}. The Shapley value splits a total effect fairly among players by averaging each player's marginal contribution over all orders \cite{shapley}; the interaction index does the same for pairs \cite{grabisch}.
+
+\section{The vigiTrace prototype}
+The prototype runs in one fixed order (Figure~\ref{fig:flow}). Neither pipeline sees the answer key or the true signal.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=4mm and 6mm, box/.style={draw,rounded corners=2pt,align=center,font=\small,minimum height=8mm,text width=5.6cm}, sbox/.style={box,text width=4.9cm}, >={Stealth[length=2mm]}]
+\node[box] (s1) {\textbf{Step 1} Original FAERS reports (never changed)};
+\node[box,dashed,below=of s1] (s2) {\textbf{Step 2} One planted copy, 8 error types\\answer key kept aside};
+\node[sbox,below left=12mm and -1.4cm of s2] (a1) {3a Clean with the \texttt{faers} package};
+\node[sbox,below=of a1] (a2) {3b AI notes on kept reports (unchecked)};
+\node[sbox,below=of a2] (a3) {3c Signals (ROR, PRR)};
+\node[sbox,below right=12mm and -1.4cm of s2] (b1) {4a Data-quality scorecard};
+\node[sbox,below=of b1] (b2) {4b Own cleaning, every change logged};
+\node[sbox,below=of b2] (b3) {4c Own AI notes, each claim checked};
+\node[sbox,below=of b3] (b4) {4d Audit of Stream A, Shapley, fixes};
+\node[draw,rounded corners=3pt,fit=(a1)(a3),inner sep=3mm,label={[font=\small\bfseries,anchor=south west]north west:Step 3: Stream A}] (A) {};
+\node[draw,rounded corners=3pt,fit=(b1)(b4),inner sep=3mm,label={[font=\small\bfseries,anchor=south west]north west:Step 4: vigiTrace}] (B) {};
+\node[box,below=12mm of $(A.south)!0.5!(B.south)$,thick] (inv) {\texttt{investigate DRUG Reaction}: the story of one signal};
+\node[box,dashed,below=of inv] (ev) {\textbf{Step 5} Evaluation against the truth and the answer key};
+\draw[->] (s1)--(s2); \draw[->] (s2.south)--++(0,-2mm)-|(A.north); \draw[->] (s2.south)--++(0,-2mm)-|(B.north);
+\foreach \x/\y in {a1/a2,a2/a3,b1/b2,b2/b3,b3/b4} \draw[->] (\x)--(\y);
+\draw[->,dashed] (A.east|-b4)--node[above,font=\scriptsize]{audits}(b4.west);
+\draw[->] (A.south)--(A.south|-inv.north); \draw[->] (B.south)--(B.south|-inv.north); \draw[->] (inv)--(ev);
+\end{tikzpicture}
+\caption{The vigiTrace flow. Both pipelines receive only the planted copy; only the evaluation reads the answer key.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{Step 2: one planted copy}
+All errors go into one copy of the quarter, for all ten signals at once, with a seeded random choice so the copy is reproducible. Each error type breaks one data-quality dimension: duplicate reports and old case versions (uniqueness), missing ages (completeness), ages typed in months but coded as years (validity), event dates after the FDA received the report (consistency), misspelled drug names with no coded ingredient and misspelled reaction names (standardisation), and a burst of reports from one new sender on one day (outside pressure). Copies are made before the other errors, so a copy and its original disagree afterwards, which is exactly what makes duplicates hard to catch.
+
+\subsection{Step 3: Stream A, a published pipeline}
+The agencies' own tools are not public, so Stream A uses published stand-ins. Cleaning is the Bioconductor package \texttt{faers} (version 1.11.0) \cite{faers}, whose deduplication we run unchanged in R: it removes cases on the FDA delete list, keeps the newest version of each case, and merges reports with the same drugs and reactions that agree on at least five of six further fields. Its MedDRA and RxNorm standardisation needs a licence and an online service, so Stream A uses the FDA's own coded drug and reaction fields. The AI step is Llama~3.2, run locally through Ollama, which reads each kept report's coded fields and returns a JSON note with a summary, the reactions, the outcome and the suspect drug. Stream A uses the notes as they are.
+
+\subsection{Step 4: vigiTrace}
+\textbf{Scorecard.} For the reports behind each signal vigiTrace measures completeness (the vigiGrade score, the share well documented, missing age), validity (impossible ages), consistency (event date after receipt or before the drug was started), timeliness (expedited reports sent late), uniqueness (duplicates and old versions removed), standardisation (misspelled drug and reaction names), outside pressure (bursts) and AI fidelity.
+
+\textbf{Cleaning with provenance.} vigiTrace's own pipeline removes deleted cases and old versions, blanks impossible ages, maps drug names to ingredients and merges exact duplicates. Every change is written to a lineage table with the report, the step, the rule and the old and new value. Because the \texttt{faers} package keeps no such log, vigiTrace rebuilds Stream A's history by comparing the tool's input with its output and classifying each removed report.
+
+\textbf{Detectors.} (1) \emph{Probabilistic duplicate linkage.} Two reports with the same drugs and reactions are compared on ten fields. Agreement on a value $x$ of field $f$ adds $\log_2(N/\mathrm{count}_f(x))$ bits of evidence, so a shared exact date counts for much more than a shared sex; missing values count neither way. Reports are linked at 24 bits or more with at most one disagreeing field, so a single typing error does not hide a duplicate. (2) \emph{Bursts.} A sender is flagged when it files far more reports for the drug than it usually does, and, per signal, when one sender-day's reports name the reaction much more often than the drug's reports usually do. With $p$ the drug's usual rate, $k$ of the sender-day's $n$ reports naming the reaction is flagged when $P(X\ge k)<10^{-4}$ for $X\sim\mathrm{Binomial}(n,p)$. On the original data this test flags only the real Organon burst behind etonogestrel. (3) \emph{Misspelled drug and reaction names}, matched to known names by Jaro--Winkler similarity $\ge 0.93$. (4) \emph{AI notes}: every claimed reaction is compared with the source report and labelled supported, reworded or invented; reactions in the report that the note left out are counted as dropped.
+
+\textbf{Attribution.} Each detector proposes a fix. For the $n$ fixes found for a signal, the pipeline is rerun for all $2^n$ subsets. With $v(S) = \ln \mathrm{ROR}_{\text{before}} - \ln \mathrm{ROR}_{S}$, the effect of fix $i$ and the interaction of fixes $i$ and $j$ are
+\[ \varphi_i = \sum_{S \subseteq N\setminus\{i\}} \tfrac{|S|!\,(n-|S|-1)!}{n!}\,[v(S\cup\{i\})-v(S)], \]
+\[ I_{ij} = \sum_{S \subseteq N\setminus\{i,j\}} \tfrac{|S|!\,(n-|S|-2)!}{(n-1)!}\,[v(S\cup\{i,j\})-v(S\cup\{i\})-v(S\cup\{j\})+v(S)]. \]
+The fixes are ranked by $|\varphi_i|$, and $e^{\varphi_i}-1$ is reported as the percentage change in the ROR. A positive $I_{ij}$ means the two problems make each other worse.
+
+\textbf{Investigate.} \texttt{investigate DRUG Reaction} prints, for one signal, what Stream A's cleaning did, what its AI notes said, the scorecard, vigiTrace's own cleaning, its AI check, where Stream A went wrong, the fix order and the corrected signal. It uses no answer key.
+
+\section{Evaluation}
+\textbf{Data.} FAERS, July--September 2026: 421,404 reports in seven tables plus the delete list. Ten target signals: nine known side effects (dupilumab with conjunctivitis, tirzepatide with nausea, semaglutide with vomiting, upadacitinib with herpes zoster, pembrolizumab with hypothyroidism and with pneumonitis, lenalidomide with neutropenia, evolocumab with myalgia, rituximab with infusion related reaction) and a negative control with no signal in the data (adalimumab with injection site pain). The planted copy has 16,153 planted errors. The true signal is the original data cleaned with vigiTrace's general cleaning (linkage, name and term repair), so that differences come only from the planted errors.
+
+\textbf{Real data first.} On the original quarter, 11.6\% of reports are well documented, against 13\% in VigiBase in the vigiGrade paper; physicians reach 21.9\% and consumers 7.4\%. Across the 40 drugs with most reports there were 66 sender-days with a burst, 17,477 reports in total. The largest was 9,820 etonogestrel reports from one manufacturer in ten days, which carried 93\% of the reports behind the etonogestrel--device dislocation signal. For the planted copy the average scorecard of the ten signals was: vigiGrade score 0.40, 12\% well documented, 43\% without age, and 43\% with an inconsistent date.
+
+\subsection{Stream A against vigiTrace}
+Stream A's cleaning removed 5,021 reports from the planted copy (4,213 as duplicates, 806 as older versions, 2 on the delete list). Table~\ref{tab:comp} and Figure~\ref{fig:streams} compare the final signals. Stream A's RORs were on average 33\% from the truth (median 32\%). vigiTrace's cleaning before fixes was 40\% away, and after its fixes 10\% (median 9\%). On the negative control (adalimumab--injection site pain, true ROR 0.99), Stream A reported a false signal (ROR 1.32, lower bound 1.05), while vigiTrace's corrected ROR was 1.04 and not a signal. Stream A got 1 of the ten signal decisions wrong; vigiTrace got 0 wrong.
+
+\begin{table}[t]
+\centering\small
+\small\begin{tabular}{lccc}
+\toprule
+Signal & True ROR & Stream A & vigiTrace (fixed) \\
+\midrule
+Dupilumab - Conjunctivitis & 7.36 (yes) & 9.45 (yes) & 8.52 (yes) \\
+Tirzepatide - Nausea & 4.28 (yes) & 5.93 (yes) & 5.10 (yes) \\
+Semaglutide - Vomiting & 3.97 (yes) & 5.12 (yes) & 4.24 (yes) \\
+Upadacitinib - Herpes zoster & 5.74 (yes) & 7.77 (yes) & 6.59 (yes) \\
+Pembrolizumab - Hypothyroidism & 24.00 (yes) & 30.40 (yes) & 24.54 (yes) \\
+Pembrolizumab - Pneumonitis & 6.89 (yes) & 8.79 (yes) & 7.15 (yes) \\
+Lenalidomide - Neutropenia & 4.50 (yes) & 5.83 (yes) & 5.01 (yes) \\
+Evolocumab - Myalgia & 2.32 (yes) & 3.18 (yes) & 2.61 (yes) \\
+Rituximab - Infusion related reaction & 12.63 (yes) & 17.89 (yes) & 12.19 (yes) \\
+Adalimumab - Injection site pain & 0.99 (no) & 1.32 (yes) & 1.04 (no) \\
+\bottomrule
+\end{tabular}
+\caption{Final ROR of each signal from the planted copy.}
+\label{tab:comp}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig7_two_streams.png}
+\caption{Each signal's ROR from Stream A and from vigiTrace after its fixes, against the true value.}
+\label{fig:streams}
+\end{figure}
+
+Table~\ref{tab:caught} and Figure~\ref{fig:caught} show which planted errors each pipeline caught. Stream A only handles uniqueness, and even there its exact rule misses most duplicates because a copy and its original rarely agree on every field. Record linkage catches more of them, though not all: when both age and event date are missing, there is too little evidence to link two reports safely. Errors that cannot be repaired (a missing age, a mistyped date) are flagged rather than fixed.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Planted error & Planted & Caught by Stream A & Caught by vigiTrace \\
+\midrule
+Duplicate report & 1,286 & 198 (15\%) & 706 (55\%) \\
+Old case version left in & 858 & 858 (100\%) & 858 (100\%) \\
+Missing age & 1,371 & 0 (0\%) & 1,371 (100\%) \\
+Impossible age & 428 & 0 (0\%) & 412 (96\%) \\
+Impossible event date & 428 & 0 (0\%) & 428 (100\%) \\
+Misspelled drug name & 9,638 & 0 (0\%) & 9,421 (98\%) \\
+Misspelled reaction & 858 & 0 (0\%) & 691 (81\%) \\
+Sender burst & 1,286 & 0 (0\%) & 1,286 (100\%) \\
+\bottomrule
+\end{tabular}
+\caption{Planted errors caught, summed over the ten signals. For missing ages and impossible dates ``caught'' means flagged, since the true value cannot be restored.}
+\label{tab:caught}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{fig8_caught.png}
+\caption{Share of each planted error type caught by each pipeline.}
+\label{fig:caught}
+\end{figure}
+
+\subsection{What moved the signals}
+Averaged over the signals where it applied, the absolute Shapley effect of each fix on the ROR was: sender burst 24\%, hidden duplicates 18\%, misspelled reaction 14\%, misspelled drug 4\% (Figure~\ref{fig:shap}). Bursts push a signal up, because every burst report names the reaction; misspelled names pull it down, because the reports drop out of the count. The strongest domino effect was between hidden duplicates and sender burst ($I_{ij}$ = -0.042 on the log scale on average, positive in 4 of 10 signals). Fixing the largest Shapley effect first gets closest to the truth fastest.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{fig9_shapley_flow.png}
+\caption{Shapley effect of each fix on each signal's ROR (percentage change).}
+\label{fig:shap}
+\end{figure}
+
+\subsection{A real AI model}
+Llama~3.2 coded 1,101 reports from the ten signals (about 6.5 seconds per report on a laptop). Every answer was valid JSON. Of 4,364 reaction claims, 4,063 (93\%) matched the report, 230 (5\%) were reworded to a term that is not the exact MedDRA term, and 71 (1.6\%) were invented. The larger problem was omission: 1,362 of the 5,425 reactions in the reports (25\%) were left out. The model named the wrong suspect drug 27 times, the wrong outcome 3 times and a wrong age once. In a pipeline that counts the AI's reactions, omissions weaken real signals and inventions in a drug's other reports can create false ones; vigiTrace's check keeps only supported claims and restores the reactions the model left out.
+
+\section{Discussion}
+The results support the three ideas behind vigiTrace. First, signal-level data quality matters: the same report-level problem can move one signal by a few percent and another by half. Second, problems interact, so fixing them one at a time and in an arbitrary order can be misleading, and Shapley values give a fair order. Third, a cleaning pipeline that only deduplicates leaves bursts, spelling variants and AI errors in the data, and these were what moved the signals most.
+
+\textbf{Use at a regulator.} Each quarter vigiTrace would run on the new release before reviewers see new signals. For a flagged signal the analyst sees whether it rests on new cases, on duplicates or a single sender, or on the agency's own cleaning or AI tools, with the reports involved and the fix to try first. VigiBase uses the same ICH E2B format, so only the loader changes. vigiTrace needs only the input and output tables of the agency's tools; a change log, if a tool writes one, makes the rebuilt provenance exact.
+
+\textbf{Limitations.} The prototype uses one quarter. Stream A uses only the deduplication step of the published \texttt{faers} package as a stand-in for the agencies' tools, and skips MedDRA standardisation. Production pipelines such as VigiBase's also check fields like age and dates, so the gap between Stream A and vigiTrace for those error types is larger here than it would be against a full production pipeline. The AI step reads a sample of about a thousand reports, not the whole quarter, because a laptop needs several seconds per report; the evaluation of the full flow in this report was run without the AI step, and the AI results come from a separate run on the same signals. The true signal is defined with vigiTrace's own general cleaning, so it inherits that cleaning's choices. Whether a drug causes a reaction remains a clinical judgement.
+
+\textbf{Future work.} Several quarters, to follow cases across versions; more AI models, including a commercial one; the OMOP reference set of known positive and negative drug--event pairs; and other explanation units such as MedDRA version changes and stimulated reporting after safety alerts.
+
+\section{Conclusion and Future Work}
+Knowing that pharmacovigilance data is imperfect is not enough; a reviewer needs to know how a signal became what it is and what to fix. vigiTrace makes this measurable with database ideas that already exist: provenance, record linkage, statistical tests for unusual reporting and Shapley attribution. On the FDA's 2026 data it reproduces vigiGrade's completeness findings, finds signals that rest on one sender's bulk submission, catches the bursts, spelling variants and AI errors that a published cleaning pipeline lets through, and brings planted distortions back close to the true signal without an answer key.
+
+\paragraph{Code and data.} The code, configuration, results, figures and a README with step-by-step instructions are in the accompanying folder. FAERS data is downloaded from the FDA's quarterly data files page; \texttt{python run\_all.py load}, \texttt{flow}, \texttt{investigate} and \texttt{evaluate} reproduce the results.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\appendix
+\section{Sample outputs}
+The screenshots below are from the final run on FAERS 2026 Q3. Figure~\ref{fig:outflow} shows steps 2-4, Figure~\ref{fig:outeval} the evaluation, and Figure~\ref{fig:outinv} the investigation of the negative control. The full outputs are in the \texttt{results} folder of the code.
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{out_flow.png}\caption{Running steps 2-4 (\texttt{python run\_all.py flow}).}\label{fig:outflow}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{out_eval.png}\caption{The evaluation step, the only step that reads the answer key.}\label{fig:outeval}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{out_investigate.png}\caption{Investigating one signal (Adalimumab with injection site pain), the negative control.}\label{fig:outinv}\end{figure}
+
+\end{document}
